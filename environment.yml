@@ -1,0 +1,15 @@
+name: finale_ds
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - statsmodels
+  - jupyterlab
+  - nbconvert
+  - nbformat
+  - ipykernel

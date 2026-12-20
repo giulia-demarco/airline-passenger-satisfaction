@@ -1,0 +1,211 @@
+{
+  "quota_soddisfatti": 0.43445873113643363,
+  "soddisfatti_business_lavoro": 0.7202713487629688,
+  "soddisfatti_eco_personale": 0.10234695427616589,
+  "outlier_iqr_righe": 0.17885740683708037,
+  "feature_ttest": [
+    "Online boarding",
+    "Class",
+    "Type of Travel",
+    "Inflight entertainment"
+  ],
+  "feature_comuni": [
+    "Class",
+    "Online boarding",
+    "Type of Travel"
+  ],
+  "baseline": 0.5655412688635664,
+  "tetto_strada2": 0.8699472590083154,
+  "spot1": [
+    {
+      "modello": "Random Forest",
+      "accuracy_media": 0.9622,
+      "dev_std": 0.0013,
+      "secondi": 3.4
+    },
+    {
+      "modello": "Decision Tree",
+      "accuracy_media": 0.9444,
+      "dev_std": 0.0018,
+      "secondi": 0.5
+    },
+    {
+      "modello": "KNN",
+      "accuracy_media": 0.9275,
+      "dev_std": 0.0008,
+      "secondi": 5.0
+    },
+    {
+      "modello": "AdaBoost",
+      "accuracy_media": 0.9127,
+      "dev_std": 0.0022,
+      "secondi": 2.5
+    },
+    {
+      "modello": "Logistic Regression",
+      "accuracy_media": 0.8738,
+      "dev_std": 0.0017,
+      "secondi": 1.2
+    },
+    {
+      "modello": "Naive Bayes",
+      "accuracy_media": 0.8646,
+      "dev_std": 0.0015,
+      "secondi": 0.2
+    }
+  ],
+  "spot2": [
+    {
+      "modello": "Random Forest",
+      "accuracy_media": 0.8694,
+      "dev_std": 0.0025,
+      "secondi": 1.1
+    },
+    {
+      "modello": "Decision Tree",
+      "accuracy_media": 0.8693,
+      "dev_std": 0.0025,
+      "secondi": 0.2
+    },
+    {
+      "modello": "KNN",
+      "accuracy_media": 0.8597,
+      "dev_std": 0.0028,
+      "secondi": 0.5
+    },
+    {
+      "modello": "AdaBoost",
+      "accuracy_media": 0.8581,
+      "dev_std": 0.0028,
+      "secondi": 0.6
+    },
+    {
+      "modello": "Logistic Regression",
+      "accuracy_media": 0.8351,
+      "dev_std": 0.0012,
+      "secondi": 0.2
+    },
+    {
+      "modello": "Naive Bayes",
+      "accuracy_media": 0.823,
+      "dev_std": 0.0014,
+      "secondi": 0.2
+    }
+  ],
+  "grid1": {
+    "Random Forest": {
+      "cv": 0.9644,
+      "params": {
+        "max_depth": 20,
+        "max_features": 0.5,
+        "min_samples_leaf": 1,
+        "n_estimators": 300
+      }
+    },
+    "Decision Tree": {
+      "cv": 0.9538,
+      "params": {
+        "criterion": "entropy",
+        "max_depth": 16,
+        "min_samples_leaf": 1
+      }
+    }
+  },
+  "grid2": {
+    "Random Forest": {
+      "cv": 0.8694,
+      "params": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "n_estimators": 100
+      }
+    },
+    "Decision Tree": {
+      "cv": 0.8693,
+      "params": {
+        "criterion": "gini",
+        "max_depth": 8,
+        "min_samples_leaf": 1
+      }
+    }
+  },
+  "confronto": [
+    {
+      "strada": "1 \u00b7 tutte le feature",
+      "modello": "Random Forest",
+      "accuracy CV": 0.9644,
+      "accuracy": 0.9635,
+      "precision": 0.9743,
+      "recall": 0.9408,
+      "specificity": 0.9809,
+      "f1": 0.9573,
+      "roc_auc": 0.9946
+    },
+    {
+      "strada": "1 \u00b7 tutte le feature",
+      "modello": "Decision Tree",
+      "accuracy CV": 0.9538,
+      "accuracy": 0.9547,
+      "precision": 0.9554,
+      "recall": 0.9396,
+      "specificity": 0.9663,
+      "f1": 0.9474,
+      "roc_auc": 0.9766
+    },
+    {
+      "strada": "2 \u00b7 4 feature T-test",
+      "modello": "Random Forest",
+      "accuracy CV": 0.8694,
+      "accuracy": 0.8668,
+      "precision": 0.885,
+      "recall": 0.7971,
+      "specificity": 0.9204,
+      "f1": 0.8387,
+      "roc_auc": 0.938
+    },
+    {
+      "strada": "2 \u00b7 4 feature T-test",
+      "modello": "Decision Tree",
+      "accuracy CV": 0.8693,
+      "accuracy": 0.8668,
+      "precision": 0.885,
+      "recall": 0.7971,
+      "specificity": 0.9204,
+      "f1": 0.8387,
+      "roc_auc": 0.938
+    }
+  ],
+  "finale": {
+    "modello": "Random Forest",
+    "strada": "1 \u00b7 tutte le feature"
+  },
+  "confusione": [
+    [
+      14410,
+      280
+    ],
+    [
+      668,
+      10618
+    ]
+  ],
+  "importanza_top": {
+    "Type of Travel": 0.1885,
+    "Inflight wifi service": 0.1608,
+    "Customer Type": 0.0781,
+    "Online boarding": 0.0426,
+    "Seat comfort": 0.0314,
+    "Checkin service": 0.0284,
+    "Baggage handling": 0.0279,
+    "Inflight service": 0.0275
+  },
+  "wifi_soddisfatti": {
+    "0": 0.997,
+    "1": 0.326,
+    "2": 0.246,
+    "3": 0.254,
+    "4": 0.601,
+    "5": 0.99
+  }
+}
