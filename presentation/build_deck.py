@@ -5,14 +5,14 @@ notebook). Finché è vuoto, al suo posto compare un segnaposto giallo.
 """
 from pathlib import Path
 
-NOTEBOOK_URL = "https://drive.google.com/drive/folders/1Jj_XWD-o1tL88ZvLDfhu_R9l2c7NSz4M?usp=sharing"
-DATASET_URL = "https://drive.google.com/drive/folders/18MMXkE98uHDuWHDgXPpwD08Y7vyEnElk"
+NOTEBOOK_URL = "https://github.com/giulia-demarco/airline-passenger-satisfaction/blob/main/notebooks/Progetto_Finale_DS.ipynb"
+DATASET_URL = "https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction"
 AUTRICE = "Giulia De Marco"
 
 HERE = Path(__file__).resolve().parent
 
 
-def nblink(testo="Notebook e libreria EDA (Google Drive)"):
+def nblink(testo="Notebook e libreria EDA (GitHub)"):
     if NOTEBOOK_URL:
         return f'<a href="{NOTEBOOK_URL}">{testo}</a>'
     return '<span style="background:#ffe08a;color:#12241d;padding:1px 6px">[LINK NOTEBOOK DA INSERIRE]</span>'
@@ -46,7 +46,7 @@ slide(f"""
 <div class="meta">
   <div><b>{AUTRICE}</b>Data Scientist</div>
   <div><b>Notebook</b>{nblink()}</div>
-  <div><b>Dataset</b><a href="{DATASET_URL}">Cartella Google Drive del brief</a></div>
+  <div><b>Dataset</b><a href="{DATASET_URL}">Dataset pubblico su Kaggle</a></div>
 </div>
 """, "cover", n=False)
 
@@ -74,7 +74,7 @@ con il p-value più basso nel T-test. Stessa procedura, stesso seme, stesse grig
 
 # 3 — split e qualità
 slide(head("Dati e split", "Prima divido, poi guardo",
-           "I due file del Drive (train.csv e test.csv) li unisco e rifaccio io lo split, per controllare proporzione, "
+           "I due file del dataset (train.csv e test.csv) li unisco e rifaccio io lo split, per controllare proporzione, "
            "stratificazione e seme. Tolgo <code>Unnamed: 0</code> e <code>id</code>: non descrivono il passeggero.") + """
 <div class="body top"><div class="g23">
 <table class="small"><thead><tr><th>Analisi</th><th>Su quale parte</th></tr></thead><tbody>
@@ -313,7 +313,7 @@ slide(head("Limiti e metodo", "Cosa non si può concludere, e perché ho scelto 
 slide(head("Materiali", "Link del progetto") + f"""
 <div class="body"><table><thead><tr><th>Materiale</th><th>Dove</th></tr></thead><tbody>
 <tr><td class="k">Notebook (.ipynb)</td><td>{nblink('Cartella ProgettoFinaleDS')} — Progetto_Finale_DS.ipynb (già eseguito) e src/eda_toolkit, la libreria usata per l'EDA</td></tr>
-<tr><td class="k">Dataset</td><td><a href="{DATASET_URL}">Cartella Google Drive del brief</a> — train.csv e test.csv, 129.880 passeggeri, 25 colonne</td></tr>
+<tr><td class="k">Dataset</td><td><a href="{DATASET_URL}">Dataset pubblico su Kaggle</a> — train.csv e test.csv, 129.880 passeggeri, 25 colonne</td></tr>
 </tbody></table>
 <p class="quote" style="margin-top:30px">Con tutte le informazioni il modello sbaglia un passeggero su 27. La leva più forte per la compagnia
 è un wifi eccellente, seguita da un'offerta pensata per chi viaggia per motivi personali.</p>

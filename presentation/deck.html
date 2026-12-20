@@ -10,8 +10,8 @@
 </div>
 <div class="meta">
   <div><b>Giulia De Marco</b>Data Scientist</div>
-  <div><b>Notebook</b><a href="https://drive.google.com/drive/folders/1Jj_XWD-o1tL88ZvLDfhu_R9l2c7NSz4M?usp=sharing">Notebook e libreria EDA (Google Drive)</a></div>
-  <div><b>Dataset</b><a href="https://drive.google.com/drive/folders/18MMXkE98uHDuWHDgXPpwD08Y7vyEnElk">Cartella Google Drive del brief</a></div>
+  <div><b>Notebook</b><a href="https://github.com/giulia-demarco/airline-passenger-satisfaction/blob/main/notebooks/Progetto_Finale_DS.ipynb">Notebook e libreria EDA (GitHub)</a></div>
+  <div><b>Dataset</b><a href="https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction">Dataset pubblico su Kaggle</a></div>
 </div>
 </section><section class="slide "><div class="eyebrow">Il brief</div><h2>Una classificazione binaria: soddisfatto o no?</h2><p class="dek">La compagnia vuole ottimizzare i servizi in volo e a terra. Ogni riga è un passeggero: profilo, viaggio, 14 voti ai servizi (0–5), ritardi. Il target è <i>satisfied</i> contro <i>neutral or dissatisfied</i>.</p>
 <div class="body"><div class="steps"><div class="step"><div class="n">1</div><h3>Split</h3><p>80/20 stratificato, prima di guardare i dati</p><div class="ex">103.904 train · 25.976 test</div></div><div class="step"><div class="n">2</div><h3>EDA</h3><p>Qualità, mancanti, bilanciamento, categoriche, outlier</p><div class="ex">solo sul train</div></div><div class="step"><div class="n">3</div><h3>Feature</h3><p>Correlazione, VIF, Chi², Mutual Information, T-test</p><div class="ex">3 feature comuni ai tre test</div></div><div class="step"><div class="n">4</div><h3>Metrica</h3><p>Accuracy, più precision, recall, F1, ROC-AUC sul modello finale</p><div class="ex">baseline 56,6%</div></div><div class="step"><div class="n">5</div><h3>Modelli</h3><p>6 modelli, spot check e grid search in 5-fold CV</p><div class="ex">strada 1 e strada 2</div></div><div class="step"><div class="n">6</div><h3>Test</h3><p>Valutazione sul test set, mai usato prima</p><div class="ex">Random Forest 96,4%</div></div></div>
@@ -20,7 +20,7 @@
 passeggeri nuovi e <b>su quali servizi conviene investire</b>?</p></div>
 <div class="card"><div class="lab">Due strade</div><p><b>Strada 1</b>: tutte le 22 feature. <b>Strada 2</b>: solo le 4 feature
 con il p-value più basso nel T-test. Stessa procedura, stesso seme, stesse griglie.</p></div>
-</div></div><div class="brandmark">Giulia De Marco · Progetto Finale Data Science</div><div class="pagenum">02</div></section><section class="slide tight"><div class="eyebrow">Dati e split</div><h2>Prima divido, poi guardo</h2><p class="dek">I due file del Drive (train.csv e test.csv) li unisco e rifaccio io lo split, per controllare proporzione, stratificazione e seme. Tolgo <code>Unnamed: 0</code> e <code>id</code>: non descrivono il passeggero.</p>
+</div></div><div class="brandmark">Giulia De Marco · Progetto Finale Data Science</div><div class="pagenum">02</div></section><section class="slide tight"><div class="eyebrow">Dati e split</div><h2>Prima divido, poi guardo</h2><p class="dek">I due file del dataset (train.csv e test.csv) li unisco e rifaccio io lo split, per controllare proporzione, stratificazione e seme. Tolgo <code>Unnamed: 0</code> e <code>id</code>: non descrivono il passeggero.</p>
 <div class="body top"><div class="g23">
 <table class="small"><thead><tr><th>Analisi</th><th>Su quale parte</th></tr></thead><tbody>
 <tr><td class="k">Mancanti, duplicati</td><td>Tutto il dataset, solo conteggi</td></tr>
@@ -197,8 +197,8 @@ il giudizio si decide a bordo e nei servizi digitali.</p>
 </tbody></table>
 </div></div><div class="brandmark">Giulia De Marco · Progetto Finale Data Science</div><div class="pagenum">16</div></section><section class="slide "><div class="eyebrow">Materiali</div><h2>Link del progetto</h2>
 <div class="body"><table><thead><tr><th>Materiale</th><th>Dove</th></tr></thead><tbody>
-<tr><td class="k">Notebook (.ipynb)</td><td><a href="https://drive.google.com/drive/folders/1Jj_XWD-o1tL88ZvLDfhu_R9l2c7NSz4M?usp=sharing">Cartella ProgettoFinaleDS</a> — Progetto_Finale_DS.ipynb (già eseguito) e src/eda_toolkit, la libreria usata per l'EDA</td></tr>
-<tr><td class="k">Dataset</td><td><a href="https://drive.google.com/drive/folders/18MMXkE98uHDuWHDgXPpwD08Y7vyEnElk">Cartella Google Drive del brief</a> — train.csv e test.csv, 129.880 passeggeri, 25 colonne</td></tr>
+<tr><td class="k">Notebook (.ipynb)</td><td><a href="https://github.com/giulia-demarco/airline-passenger-satisfaction/blob/main/notebooks/Progetto_Finale_DS.ipynb">Cartella ProgettoFinaleDS</a> — Progetto_Finale_DS.ipynb (già eseguito) e src/eda_toolkit, la libreria usata per l'EDA</td></tr>
+<tr><td class="k">Dataset</td><td><a href="https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction">Dataset pubblico su Kaggle</a> — train.csv e test.csv, 129.880 passeggeri, 25 colonne</td></tr>
 </tbody></table>
 <p class="quote" style="margin-top:30px">Con tutte le informazioni il modello sbaglia un passeggero su 27. La leva più forte per la compagnia
 è un wifi eccellente, seguita da un'offerta pensata per chi viaggia per motivi personali.</p>
